@@ -30,21 +30,40 @@ export class Product {
       this.sizes[randKey]++;
     }
   }
-
 }
-Product.filterProducts=function(filterObj, products) {
-    return products.filter((product) => {
-      return Object.keys(filterObj).every((key) => {
-        if (key === "price") {
-          // handle price range separately
-          let { start, end } = filterObj.price;
-          return product.price >= start && product.price <= end;
-        }
-        // handle array-type filters (sizes, colors, etc.)
-        return product[key]?.some((val) => filterObj[key].includes(val));
-      });
-    });
-  }
+Product.filterProducts = function (filterObj, products) {
+  // debugger
+  let filter = {
+    sizes: [],
+    categories: [],
+    price: { start: 0, end: Infinity },
+  };
+  if (JSON.stringify(filter) === JSON.stringify(filterObj)) return products;
+
+  return products.filter((prod) => {
+    // Check category
+
+    let isInRange =
+      prod.price >= filterObj.price.start && prod.price <= filterObj.price.end;
+    if (
+      filterObj.categories.some((filterCat) =>
+        prod.category.toLowerCase().includes(filterCat.toLowerCase())
+      ) &&
+      isInRange
+    ) {
+      return true;
+    }
+
+    // Check sizes
+    if (filterObj.sizes.some((size) => prod.sizes[size] > 0) && isInRange) {
+      return true;
+    }
+
+    // If nothing matches
+    return false;
+  });
+};
+
 Product.getFilterObject = function () {
   let filterObj = {};
 
@@ -57,8 +76,6 @@ Product.getFilterObject = function () {
   filterObj.sizes = Array.from(sizeChecks)
     .filter((chk) => chk.checked)
     .map((chk) => chk.value);
-
-  console.log(filterObj);
 
   //  Categories
   let catChecks = document.querySelectorAll(

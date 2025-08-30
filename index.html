@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="shortcut icon" href="assets/imgs/logo.png" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
   <body>
     <header class="main-header">
@@ -63,7 +67,7 @@
         </div>
       </nav>
       <main class="hero-section p-3">
-        <img src="assets/imgs/main.png" class="hero-img w-100 rounded-5" />
+        <img src="assets/imgs/back.avif" class="hero-img w-100 rounded-5" />
         <div class="back-to-school">
           <h1 class="text-light">Back to School <br />Collection</h1>
           <p class="text-light">Starting from $20</p>
@@ -73,6 +77,30 @@
         </div>
       </main>
     </header>
+
+    <!--slider-->
+    <div class="slider-container">
+      <div class="slider">
+        <div class="slide active">
+          <img src="assets/imgs/men's fashion copy.jpg" alt="Slide 1" />
+        </div>
+        <div class="slide">
+          <img src="assets/imgs/women's fashion copy.jpg" alt="Slide 2" />
+        </div>
+        <div class="slide">
+          <img src="assets/imgs/electronic copy.jpg" alt="Slide 3" />
+        </div>
+      </div>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!--filter-->
     <section class="filteration container-fluid rounded-5 mt-5 d-flex">
       <section
         class="filter-list container-fluid rounded rounded-5 fs-1 bg-light shadow-lg ps-5"
@@ -113,7 +141,6 @@
                 class="form-check-input"
                 type="checkbox"
                 value="m"
-                checked
                 id="sizeM"
               />
               <label class="form-check-label" for="sizeM">M</label>
@@ -214,10 +241,12 @@
         <!--Apply filter-->
         <div class="row d-flex justify-content-center">
           <div class="col-3 text-center apply-filter">
-            <button class="btn btn-dark rounded-5 px-5 fs-3 w-100 ">APPLY</button>
+            <button class="btn btn-dark rounded-5 px-5 fs-3 w-100">
+              APPLY
+            </button>
           </div>
         </div>
-        <br>
+        <br />
       </section>
 
       <!---->
@@ -247,6 +276,60 @@
         </div>
       </div>
     </section>
+    <button id="backToTop">&#8679;</button>
+
+    <!--Footer-->
+
+    <footer class="footer">
+      <div class="footer-container">
+        <!-- About -->
+        <div class="footer-section">
+          <h3>About Us</h3>
+          <p>
+            Our store offers the best quality products with fast delivery and
+            top-notch customer support.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Deals</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-section">
+          <h3>Customer Service</h3>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Exchanges</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 La-Verona | All Rights Reserved</p>
+      </div>
+    </footer>
+
     <script src="assets/JS/bootstrap.bundle.min.js"></script>
     <script src="assets/JS/main.js" type="module"></script>
   </body>

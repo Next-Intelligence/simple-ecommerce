@@ -1,16 +1,16 @@
 import { FakeAPI } from "./FakeAPI.js";
 import { ProductsCards } from "./ProductsCards.js";
-import { Product } from "./product.js";
 import { Events } from "./events.js";
-export let onlineProducts;
-export let api;
-export let newCard;
+import { Product } from "./product.js";
+import { Slider } from "./slider.js";
 
+var onlineProducts;
 window.onload = async function () {
-  events = new Events();
-  api = new FakeAPI();
+  var e = new Events();
+  const mySlider = new Slider(".slider-container", true, 3000);
+  var api = new FakeAPI();
   onlineProducts = await api.getProducts("https://fakestoreapi.com/products");
-  newCard = new ProductsCards();
+  let newCard = new ProductsCards();
   onlineProducts.forEach((element, index, arr) => {
     let product = new Product(element);
 
@@ -18,3 +18,7 @@ window.onload = async function () {
     newCard.addCard();
   });
 };
+
+export function returnProductsToBeFiltered() {
+  return onlineProducts;
+}
