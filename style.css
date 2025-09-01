@@ -1,0 +1,55 @@
+body {
+    position: relative;
+    overflow-x: hidden;
+    background: url("./images/sky.jpg") no-repeat center center/cover;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backdrop-filter: blur(.4px);
+    background-color: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+
+h2 {
+
+    color: blue;
+}
+
+form {
+
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    background-color: #ffffff;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+}
+
+.form-control input:focus {
+    outline: 0;
+}
+
+.form-control.success input {
+    border-color: #09c372;
+}
+
+.form-control.error input {
+    border-color: #ff3860;
+}
+
+.form-control .error {
+    color: #ff3860;
+    font-size: 9px;
+    height: 13px;
+}
